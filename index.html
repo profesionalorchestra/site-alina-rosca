@@ -1216,6 +1216,9 @@
       *, *::before, *::after{ animation:none !important; transition:none !important; }
       .testimonials-track{ transition:none !important; }
     }
+    /* Fond stabil pentru Safari/iOS, inclusiv daca gradientul nu se afiseaza. */
+    html, body { background-color: #08060b; }
+
   </style>
 </head>
 <body>
