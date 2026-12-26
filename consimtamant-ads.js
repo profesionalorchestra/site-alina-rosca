@@ -4,6 +4,7 @@
   try { choice = localStorage.getItem(key); } catch {}
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
+  window.gtag = gtag;
   gtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
@@ -48,11 +49,12 @@
       ad_personalization: "denied",
       analytics_storage: "denied"
     });
+    gtag("set", "allow_ad_personalization_signals", false);
     gtag("js", new Date());
-    window.dataLayer.push({"gtm.start": Date.now(), event: "gtm.js"});
+    gtag("config", "AW-18655436715", {send_page_view:false, allow_ad_personalization_signals:false});
     const script = document.createElement("script");
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-M35X8BX9";
+    script.src = "https://www.googletagmanager.com/gtag/js?id=AW-18655436715";
     document.head.appendChild(script);
     measureQuote();
   }
