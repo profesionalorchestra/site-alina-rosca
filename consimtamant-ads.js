@@ -79,7 +79,7 @@
     try{localStorage.setItem(key,value);}catch{}
     panel.hidden=true;
     panel.style.display="none";
-    settings.style.display="block";
+    settings.style.display="inline-block";
     if(value==="yes") enableAds();
     else if(previous==="yes" || loaded){
       gtag("consent","update",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});
@@ -98,8 +98,15 @@
   const settings=button("Preferințe cookie",()=>{
     panel.hidden=false; panel.style.display="block"; settings.style.display="none";
   });
-  settings.style.cssText+=";position:fixed;bottom:8px;left:8px;z-index:99998;padding:5px 8px;font-size:12px";
-  document.body.append(panel,settings);
+  // După alegere, preferințele rămân accesibile discret în subsol,
+  // fără să acopere butonul WhatsApp sau conținutul pe mobil.
+  settings.style.cssText="display:inline-block;position:static;width:auto;min-width:0;max-width:100%;margin:4px auto;padding:6px 8px;background:transparent;color:inherit;border:0;border-radius:0;box-shadow:none;cursor:pointer;text-decoration:underline;font:12px/1.5 system-ui,sans-serif";
+  const footer = document.querySelector("footer") || document.body;
+  const settingsWrap = document.createElement("div");
+  settingsWrap.style.cssText="display:block;text-align:center;margin:6px auto 0;padding:0 12px";
+  settingsWrap.append(settings);
+  footer.append(settingsWrap);
+  document.body.append(panel);
   if(choice==="yes"||choice==="no"){panel.hidden=true;panel.style.display="none";}
   else settings.style.display="none";
 })();
