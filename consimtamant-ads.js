@@ -10,6 +10,34 @@
     ad_personalization: "denied",
     analytics_storage: "denied"
   });
+  // Măsurăm o cerere doar după întoarcerea din formular, cu acordul vizitatorului.
+  const pendingQuoteKey = "po_pending_quote_v1";
+  const quoteMaxAge = 30 * 60 * 1000;
+  document.addEventListener("submit", (event) => {
+    if (choice !== "yes") return;
+    const form = event.target;
+    if (!form || form.tagName !== "FORM") return;
+    try {
+      const action = new URL(form.action, location.href);
+      if (action.hostname === "formsubmit.co" &&
+          form.querySelector('input[name="_next"]')?.value === "https://profesionalorchestra.ro/multumim.html") {
+        sessionStorage.setItem(pendingQuoteKey, String(Date.now()));
+      }
+    } catch {}
+  });
+  function measureQuote(){
+    if (choice !== "yes" || location.pathname !== "/multumim.html") return;
+    try {
+      const pending = Number(sessionStorage.getItem(pendingQuoteKey));
+      sessionStorage.removeItem(pendingQuoteKey);
+      const age = Date.now() - pending;
+      if (pending > 0 && age >= 0 && age < quoteMaxAge) {
+        gtag("event", "conversion", {
+          send_to: "AW-18655436715/LKXmCP-wq9UdEKu_zb9F"
+        });
+      }
+    } catch {}
+  }
   let loaded = false;
   function enableAds(){
     if (loaded) return;
@@ -26,6 +54,7 @@
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-M35X8BX9";
     document.head.appendChild(script);
+    measureQuote();
   }
   if (choice === "yes") enableAds();
   const panel = document.createElement("section");
@@ -44,6 +73,7 @@
   function save(value){
     const previous=choice;
     choice=value;
+    if(value!=="yes"){try{sessionStorage.removeItem(pendingQuoteKey);}catch{}}
     try{localStorage.setItem(key,value);}catch{}
     panel.hidden=true;
     panel.style.display="none";
